@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f7" />
+  <meta name="description" content="Personal academic website of Chanatip Sujsuntinukul, a mathematics undergraduate at the University of Hong Kong." />
+  <title>Chanatip Sujsuntinukul · Mathematics</title>
+  <!-- The Sarabun font is used for the Thai name. Everything else uses a ChatGPT-like system font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- MathJax displays LaTeX equations in Math blog posts. Internet access is needed to load it. -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      options: { enableMenu: false }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       QUICK STYLE EDITS: Change the colors here, if you like.
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --page: #f7f7f7;       /* ChatGPT-inspired light grey background */
+      --ink: #252525;
+      --muted: #6d6e70;
+      --faint: #909194;
+      --line: #e1e2e2;
+      --accent: #187a68;
+      --accent-wash: #e9f3f0;
+      --card: #ffffff;
+      --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 var(--font); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { background: #cfebe2; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247,247,247,.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .header-inner { max-width: 1092px; margin: 0 auto; padding: 0 44px; min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .wordmark { font-weight: 750; font-size: 21px; letter-spacing: -.075em; text-decoration: none; line-height: 1; }
+    .wordmark .dot { color: var(--accent); }
+    .nav-tabs { display: flex; align-items: center; gap: 30px; align-self: stretch; }
+    .nav-tab { display: inline-flex; align-items: center; position: relative; text-decoration: none; white-space: nowrap; padding: 5px 1px 0; color: var(--muted); font-size: 13.5px; font-weight: 600; transition: color .18s ease; }
+    .nav-tab:hover, .nav-tab[aria-selected="true"] { color: var(--ink); }
+    .nav-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; right: 0; border-radius: 2px; background: var(--accent); }
+
+    main { max-width: 1092px; margin: 0 auto; padding: 68px 44px 104px; }
+    [hidden] { display: none !important; }
+    .eyebrow { margin: 0 0 13px; text-transform: uppercase; font-size: 11px; font-weight: 750; letter-spacing: .16em; color: var(--accent); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 0; font-size: clamp(35px, 4.3vw, 54px); line-height: 1.16; letter-spacing: -.052em; font-weight: 750; }
+    .thai-name { font-family: "Sarabun", Tahoma, sans-serif; font-weight: 500; font-size: clamp(19px, 2.25vw, 24px); line-height: 1.9; color: #5e6263; margin-top: 8px; }
+    .headline-rule { margin-top: 31px; width: 60px; height: 3px; background: var(--accent); border-radius: 3px; }
+    .intro { display: grid; grid-template-columns: 236px minmax(0,1fr); gap: 47px; margin-top: 44px; align-items: start; }
+    .portrait-wrap { position: relative; width: 236px; height: 236px; }
+    .portrait { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,.035), 0 12px 40px rgba(0,0,0,.07); }
+    .portrait-dot { position:absolute; right: 11px; bottom: 16px; width: 18px; height: 18px; border-radius: 50%; background: #9fcbbd; border: 4px solid var(--page); }
+    .intro-copy { max-width: 685px; font-size: 16px; line-height: 1.82; }
+    .intro-copy p { margin-bottom: 18px; }
+    .intro-copy p:last-child { margin-bottom: 0; }
+    .intro-copy a, .research-desc a, .inline-link { text-decoration: underline; text-decoration-color: #a8d3c5; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .intro-copy a:hover, .research-desc a:hover, .inline-link:hover { color: var(--accent); }
+    .contact-line { color: #4d5554; }
+    .about-actions { margin: 23px 0 0; display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
+    .cv-link { background: var(--card); border: 1px solid #d7dcd9; color: var(--ink); border-radius: 11px; display: inline-flex; gap: 10px; align-items: center; padding: 10px 15px; font-size: 13.5px; font-weight: 650; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.025); transition: border-color .2s, transform .2s, background .2s; }
+    .cv-link:hover { border-color: #a8c6ba; transform: translateY(-1px); background: #fff; }
+    .cv-link svg { width: 17px; height: 17px; flex: none; stroke: var(--accent); }
+    .cv-sub { font-size: 13px; color: var(--muted); }
+
+    /* Four principles at the bottom of the About me page */
+    .axioms { max-width: 865px; margin-top: 72px; padding-top: 35px; border-top: 1px solid var(--line); }
+    .axioms-heading { font-size: 21px; letter-spacing: -.025em; font-weight: 710; margin-bottom: 22px; }
+    .axioms-list { list-style: none; padding: 0; margin: 0; }
+    .axiom { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; padding: 15px 0; border-top: 1px solid var(--line); }
+    .axiom:first-child { border-top: 0; padding-top: 0; }
+    .axiom-label { color: #bd526e; font-size: 13px; font-weight: 750; white-space: nowrap; padding-top: 3px; }
+    .axiom-text { font-size: 15px; line-height: 1.85; color: #45494a; }
+
+    .divider { height: 1px; width: 100%; background: var(--line); margin: 62px 0 47px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; flex-wrap: wrap; margin-bottom: 6px; }
+    h2 { font-size: 27px; letter-spacing: -.045em; line-height: 1.28; font-weight: 740; margin-bottom: 0; }
+    .section-index { font-size: 11px; font-weight: 700; color: var(--faint); letter-spacing: .08em; }
+    .research-desc { color: var(--muted); margin: 14px 0 34px; font-size: 14.5px; line-height: 1.85; max-width: 730px; }
+    .research-desc a { color: #394743; font-weight: 650; }
+    /* Quotation at the top of the Research tab */
+    .research-quote { margin: 42px 0 0; max-width: 820px; border-left: 3px solid #badbd0; padding: 3px 0 3px 24px; }
+    .research-quote-text { font-size: clamp(17px, 2.25vw, 21px); font-style: italic; line-height: 1.78; letter-spacing: -.015em; color: #394442; margin-bottom: 12px; }
+    .research-quote-credit { font-size: 13px; font-weight: 650; color: var(--muted); margin: 0; }
+    .pub-group { margin: 0 0 37px; }
+    .pub-group h3 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #777b79; font-weight: 780; margin-bottom: 10px; }
+    .pub-list { list-style: none; counter-reset: pub; margin: 0; padding: 0; }
+    .pub-item { padding: 18px 0 20px; display: grid; grid-template-columns: 34px minmax(0,1fr) 55px; gap: 18px; border-top: 1px solid var(--line); }
+    .pub-list .pub-item:last-child { border-bottom: 1px solid var(--line); }
+    .pub-index { padding-top: 4px; font-size: 11px; color: var(--faint); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pub-title { font-weight: 685; font-size: 15.5px; letter-spacing: -.013em; line-height: 1.5; margin: 0 0 5px; }
+    .pub-authors { margin: 0 0 3px; font-size: 13.5px; color: #5c6060; line-height: 1.65; }
+    .pub-venue { margin: 0; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .pub-links { display: inline-flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    .pub-links a { text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--accent); border-bottom: 1px solid #c4d8d2; line-height: 1.6; }
+    .pub-links a:hover { color: #0a594a; border-bottom-color: var(--accent); }
+    .pub-year { justify-self: end; font-size: 12px; color: var(--faint); font-weight: 600; padding-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .research-page { margin-top: 49px; }
+    /* Math blog — compact journal-style cards, with a three-line preview. */
+    .blog-heading { max-width: 795px; }
+    .blog-lead { max-width: 680px; }
+    .blog-feed { max-width: 895px; margin-top: 49px; }
+    .blog-entry { background: var(--card); border: 1px solid #e1e5e2; border-radius: 18px; padding: 31px 35px 29px; box-shadow: 0 3px 9px rgba(26,40,34,.025), 0 16px 36px rgba(26,40,34,.025); }
+    .blog-entry-header { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 9px 20px; margin-bottom: 23px; }
+    .blog-date { display: inline-flex; align-items: center; color: var(--accent); background: var(--accent-wash); border-radius: 7px; padding: 5px 10px; margin-top: 3px; font-size: 11px; font-weight: 750; letter-spacing: .04em; white-space: nowrap; }
+    .blog-entry-title { font-size: clamp(20px, 2.7vw, 27px); line-height: 1.3; letter-spacing: -.035em; font-weight: 740; margin: 0; flex: 1 1 300px; }
+    .blog-excerpt { font-size: 15.5px; line-height: 1.9; color: #4c5350; margin: 0 0 19px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    .blog-article { max-width: 785px; font-size: 15.5px; line-height: 1.93; color: #353d39; overflow-wrap: anywhere; }
+    .blog-article p { margin: 0 0 21px; }
+    .blog-article strong { color: var(--ink); font-weight: 730; }
+    .blog-article .fact-label { font-weight: 770; color: var(--accent); }
+    .blog-article .blog-aside { color: #5f6763; font-style: italic; }
+    .blog-article .blog-closing { color: #485c54; }
+    .blog-article mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 5px 0; }
+    .blog-toggle { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 17px 0 1px; width: 100%; color: var(--accent); font-size: 13.5px; font-weight: 750; text-align: left; cursor: pointer; }
+    .blog-toggle .blog-arrow { display: inline-block; transition: transform .18s ease; }
+    .blog-toggle[aria-expanded="true"] .blog-arrow { transform: rotate(180deg); }
+    .blog-toggle:hover { color: #0b5b4b; }
+    .blog-toggle:focus-visible { outline-offset: 4px; }
+
+    /* Subsequent blog posts share the same card treatment, with a little breathing room. */
+    .blog-entry + .blog-entry { margin-top: 24px; }
+    .blog-figure { margin: 29px 0 31px; padding: 19px 16px 14px; border: 1px solid #e2e9e6; border-radius: 15px; background: linear-gradient(145deg,#f8fbf9,#f3f7f5); }
+    .blog-figure svg { display: block; width: 100%; height: auto; max-height: 350px; }
+    .blog-figure figcaption { text-align: center; font-size: 12px; line-height: 1.6; color: #74817b; margin-top: 9px; }
+    .blog-article .blog-inline-formula { margin: 0 0 22px; }
+    .blog-article .blog-inline-formula mjx-container { max-width: 100%; overflow-x: auto; }
+    .blog-article a { color: var(--accent); text-underline-offset: 3px; }
+    .blog-followup { margin: 22px 4px 0; font-size: 13px; color: var(--faint); }
+
+    .misc-intro { max-width: 750px; }
+    .misc-intro h1 { max-width: 750px; }
+    .misc-lead { color: var(--muted); margin-top: 21px; font-size: 16px; }
+    .qa-section { margin-top: 59px; max-width: 866px; }
+    .qa-entry { border-top: 1px solid var(--line); padding: 27px 0 31px; display: grid; grid-template-columns: 42px minmax(0,1fr); column-gap: 16px; }
+    .qa-number { font-size: 12px; color: var(--accent); font-weight: 730; padding-top: 5px; font-variant-numeric: tabular-nums; }
+    .qa-entry h2 { font-size: 19px; line-height: 1.4; letter-spacing: -.025em; font-weight: 745; margin: 0 0 11px; }
+    .qa-entry p { font-size: 15.5px; margin: 0; color: #45494a; line-height: 1.9; }
+    .soon { color: var(--faint); font-size: 13px; font-style: italic; padding: 11px 0 30px 58px; }
+
+    footer { border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+    .footer-inner { max-width: 1092px; padding: 24px 44px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-inner a { text-decoration-color: #c2cbc8; text-underline-offset: 3px; }
+    .footer-inner a:hover { color: var(--accent); }
+
+    @media (max-width: 950px) {
+      .nav-tabs { gap: 20px; }
+    }
+    @media (max-width: 720px) {
+      .header-inner { gap: 12px; }
+      .nav-tabs { gap: 12px; }
+      .nav-tab { font-size: 12.4px; }
+      main { padding: 48px 24px 80px; }
+      .intro { grid-template-columns: 1fr; gap: 23px; margin-top: 34px; }
+      .portrait-wrap { width: 178px; height: 178px; }
+      .intro-copy { font-size: 15px; }
+      .divider { margin: 45px 0 35px; }
+      .axioms { margin-top: 52px; padding-top: 29px; }
+      .axiom { grid-template-columns: 1fr; gap: 3px; padding: 14px 0; }
+      .axiom-label { padding-top: 0; }
+      .pub-item { grid-template-columns: 26px minmax(0,1fr); gap: 13px; }
+      .pub-year { display: none; }
+      .pub-title { font-size: 15px; }
+      .research-page { margin-top: 38px; }
+      .qa-section { margin-top: 45px; }
+      .qa-entry { grid-template-columns: 30px 1fr; gap: 8px; }
+      .soon { padding-left: 38px; }
+      .blog-feed { margin-top: 35px; }
+      .blog-entry { padding: 22px 20px 20px; border-radius: 15px; }
+      .blog-entry-header { gap: 10px; margin-bottom: 16px; }
+      .blog-entry-title { flex-basis: 100%; }
+      .blog-article, .blog-excerpt { font-size: 14.5px; }
+      .blog-figure { padding: 10px 7px 9px; margin: 21px 0 24px; }
+      .blog-figure figcaption { font-size: 11px; }
+      .footer-inner { padding: 22px 24px; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { flex-wrap: wrap; min-height: auto; padding: 11px 20px 0; gap: 6px; }
+      .nav-tabs { order: 2; width: 100%; min-height: 43px; justify-content: space-between; gap: 6px; }
+      .nav-tab { font-size: 12.2px; padding-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#about" class="wordmark" aria-label="Home, About me">cs<span class="dot">.</span></a>
+      <nav class="nav-tabs" role="tablist" aria-label="Main navigation">
+        <a class="nav-tab" id="about-tab" role="tab" aria-controls="about" aria-selected="true" href="#about">About me</a>
+        <a class="nav-tab" id="research-tab" role="tab" aria-controls="research" aria-selected="false" href="#research">Research</a>
+        <a class="nav-tab" id="blog-tab" role="tab" aria-controls="math-blog" aria-selected="false" href="#math-blog">Math blog</a>
+        <a class="nav-tab" id="misc-tab" role="tab" aria-controls="miscellaneous" aria-selected="false" href="#miscellaneous">Miscellaneous</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════ ABOUT ME TAB ═══════ -->
+    <section id="about" class="tab-panel" role="tabpanel" aria-labelledby="about-tab">
+      <div class="hero-heading">
+        <p class="eyebrow">Hello, welcome to my corner of the internet.</p>
+        <h1>Chanatip Sujsuntinukul</h1>
+        <div class="thai-name" lang="th">ชนาธิป สัจสันตินุกูล</div>
+        <div class="headline-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="intro">
+        <div class="portrait-wrap">
+          <img class="portrait" src="profile.jpg" alt="Chanatip by the waterfront at sunset" width="236" height="236" />
+          <span class="portrait-dot" aria-hidden="true"></span>
+        </div>
+        <div class="intro-copy">
+          <p>Welcome to my webpage! I'm a final-year undergraduate mathematics student at the <a href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer">University of Hong Kong</a>.</p>
+          <p>My research interests lie in the ways analysis can be used to explore other areas of mathematics, particularly number theory, probability, and metric geometry. More recently, I've also become interested in how AI is shaping the mathematical community.</p>
+          <p>I enjoy teaching and explaining mathematics. Beyond the subject itself, I believe that learning to tackle mathematical problems helps us develop analytical and logical thinking skills that are valuable well beyond the classroom.</p>
+          <p class="contact-line">Please feel free to reach out if you're interested in collaborating: <a href="mailto:chanatip@connect.hku.hk">chanatip [at] connect.hku.hk</a>.</p>
+          <div class="about-actions">
+            <a class="cv-link" href="Chanatip_Sujsuntinukul_CV_Nov2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View my curriculum vitae, November 2026 PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+              My CV <span aria-hidden="true">↗</span>
+            </a>
+            <span class="cv-sub">Updated November 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="axioms" aria-labelledby="axioms-heading">
+        <h2 class="axioms-heading" id="axioms-heading">I share Federico Ardila-Mantilla’s axioms.</h2>
+        <ol class="axioms-list">
+          <li class="axiom"><span class="axiom-label">Axiom 1.</span><span class="axiom-text">Mathematical potential is equally present in different groups, irrespective of geographic, demographic, and economic boundaries.</span></li>
+          <li class="axiom"><span class="axiom-label">Axiom 2.</span><span class="axiom-text">Everyone can have joyful, meaningful, and empowering mathematical experiences.</span></li>
+          <li class="axiom"><span class="axiom-label">Axiom 3.</span><span class="axiom-text">Mathematics is a powerful, malleable tool that can be shaped and used differently by various communities to serve their needs.</span></li>
+          <li class="axiom"><span class="axiom-label">Axiom 4.</span><span class="axiom-text">Every student deserves to be treated with dignity and respect.</span></li>
+        </ol>
+      </section>
+
+    </section>
+
+    <!-- ═══════ RESEARCH TAB ═══════ -->
+    <section id="research" class="tab-panel" role="tabpanel" aria-labelledby="research-tab" hidden>
+      <div class="misc-intro">
+        <p class="eyebrow">Mathematics &amp; publications</p>
+        <h1>Research<span style="color:var(--accent)">.</span></h1>
+        <div class="headline-rule" aria-hidden="true"></div>
+      </div>
+
+      <blockquote class="research-quote">
+        <p class="research-quote-text">“There are two ways to do great mathematics. The first is to be smarter than everybody else. The second way is to be stupider than everybody else — but persistent.”</p>
+        <p class="research-quote-credit">— Raoul Bott</p>
+      </blockquote>
+
+      <section class="research research-page" aria-labelledby="research-heading">
+        <div class="section-heading">
+          <h2 id="research-heading">Publications</h2>
+          <span class="section-index">01 / PUBLICATIONS</span>
+        </div>
+        <p class="research-desc">You can also find my work on <a href="https://arxiv.org/search/?query=Chanatip+Sujsuntinukul&searchtype=author" target="_blank" rel="noopener noreferrer">arXiv ↗</a> and <a href="https://scholar.google.com/citations?user=rNUGSUsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>.</p>
+
+        <div class="pub-group">
+          <h3>Preprints</h3>
+          <ol class="pub-list">
+            <li class="pub-item">
+              <span class="pub-index">01</span>
+              <div>
+                <p class="pub-title">Exponential bounds for the spherical Blaschke–Lebesgue problem</p>
+                <p class="pub-authors">Abigail Hall, Andriy Prymak, and Chanatip Sujsuntinukul</p>
+                <p class="pub-venue">Preprint, 2026.</p>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2606.30960" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div>
+              </div>
+              <span class="pub-year">2026</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="pub-group">
+          <h3>Journal articles</h3>
+          <ol class="pub-list">
+            <li class="pub-item">
+              <span class="pub-index">02</span>
+              <div>
+                <p class="pub-title">Asymptotic areas between powers of sine and cosine curves</p>
+                <p class="pub-authors">Atiratch Laoharenoo and Chanatip Sujsuntinukul</p>
+                <p class="pub-venue">Rocky Mountain Journal of Mathematics. Accepted (2026).</p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2607.24489" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+                  <a href="https://projecteuclid.org/journals/rmjm/rocky-mountain-journal-of-mathematics/DownloadAcceptedPapers/260223-Laoharenoo.pdf" target="_blank" rel="noopener noreferrer">Journal ↗</a>
+                </div>
+              </div>
+              <span class="pub-year">2026</span>
+            </li>
+            <li class="pub-item">
+              <span class="pub-index">03</span>
+              <div>
+                <p class="pub-title">Convergence criteria for Frullani-type integrals involving differences of cosines</p>
+                <p class="pub-authors">Atiratch Laoharenoo and Chanatip Sujsuntinukul</p>
+                <p class="pub-venue">Integral Transforms and Special Functions. Accepted (2026).</p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2605.26153" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+                  <a href="https://doi.org/10.1080/10652469.2026.2680679" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+                </div>
+              </div>
+              <span class="pub-year">2026</span>
+            </li>
+            <li class="pub-item">
+              <span class="pub-index">04</span>
+              <div>
+                <p class="pub-title">Variants of the Damascus inequality</p>
+                <p class="pub-authors">Chanatip Sujsuntinukul and Christophe Chesneau</p>
+                <p class="pub-venue">The Ramanujan Journal, 69:68 (2026).</p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2601.00916" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+                  <a href="https://doi.org/10.1007/s11139-026-01345-1" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+                </div>
+              </div>
+              <span class="pub-year">2026</span>
+            </li>
+            <li class="pub-item">
+              <span class="pub-index">05</span>
+              <div>
+                <p class="pub-title">Identities for sums of floor and ceiling functions of rational numbers</p>
+                <p class="pub-authors">Atiratch Laoharenoo and Chanatip Sujsuntinukul</p>
+                <p class="pub-venue">ScienceAsia, 51(4) (2025).</p>
+                <div class="pub-links"><a href="https://doi.org/10.2306/scienceasia1513-1874.2025.058" target="_blank" rel="noopener noreferrer">DOI ↗</a></div>
+              </div>
+              <span class="pub-year">2025</span>
+            </li>
+            <li class="pub-item">
+              <span class="pub-index">06</span>
+              <div>
+                <p class="pub-title">Corrosion inhibition properties and pKa calculations of some common corrosion inhibitors: Quantum chemical simulations</p>
+                <p class="pub-authors">P. Toommakorn, S. Anantachaisophon, P. Sanguanchua, Chanatip Sujsuntinukul, A. Khetubol, and S. J. Turner</p>
+                <p class="pub-venue">Asia-Pacific Journal of Science and Technology, 29(2) (2024).</p>
+                <div class="pub-links"><a href="https://doi.org/10.14456/apst.2024.26" target="_blank" rel="noopener noreferrer">DOI ↗</a></div>
+              </div>
+              <span class="pub-year">2024</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </section>
+
+    <!-- ═══════ MATH BLOG TAB ═══════ -->
+    <section id="math-blog" class="tab-panel" role="tabpanel" aria-labelledby="blog-tab" hidden>
+      <div class="misc-intro blog-heading">
+        <p class="eyebrow">Notes, ideas &amp; mathematical ramblings</p>
+        <h1>Math blog<span style="color:var(--accent)">.</span></h1>
+        <div class="headline-rule" aria-hidden="true"></div>
+        <p class="misc-lead blog-lead">A place for little mathematical observations, questions, and occasional yaps. I'll start organising these into categories once there are enough of them.</p>
+      </div>
+
+      <div class="blog-feed">
+        <!-- FUTURE POSTS: Copy this article card to add another blog post. -->
+        <article class="blog-entry" aria-labelledby="matrix-exponentiation-title">
+          <div class="blog-entry-header">
+            <time class="blog-date" datetime="2026-12-12">12 DEC 2026</time>
+            <h2 class="blog-entry-title" id="matrix-exponentiation-title">Making sense of matrix exponentiation</h2>
+          </div>
+
+          <!-- The preview is limited to three lines via CSS. -->
+          <p class="blog-excerpt" id="matrix-exponentiation-excerpt">When I first learned ODEs back in high school, I encountered the concept of “matrix exponentiation”, which is the key to solving systems of linear ODEs. The definition looks just like the usual exponential series, except we're multiplying matrices and taking an infinite sum. How do we actually know it converges?</p>
+
+          <div class="blog-article" id="matrix-exponentiation-body" hidden>
+            <p>When I first learned ODEs back in high school, I encountered the concept of “matrix exponentiation”, which is the key to solving a system of linear ODEs. In particular, for a square matrix \(A\), we define</p>
+            <p>\[e^A=\sum_{n=0}^{\infty}\frac{A^n}{n!}.\]</p>
+            <p>This is analogous to defining \(e^z\) through a power series for a complex number \(z\). Now, in complex analysis, you learn why \(e^z\) is well-defined. But it always seemed non-obvious to me why \(e^A\) should be as well. Just think about the complication of multiplying matrices, and then taking an infinite sum. How do we understand convergence here?</p>
+
+            <p>Then, this semester, I took a course in functional analysis, and I started to understand this. Let \((X,\|\cdot\|_X)\) and \((Y,\|\cdot\|_Y)\) be normed spaces. Suppose we have a linear map \(T:X\to Y\). We say that \(T\) is <strong>bounded</strong> if</p>
+            <p>\[\sup_{x\ne 0}\frac{\|Tx\|_Y}{\|x\|_X}&lt;\infty.\]</p>
+            <p class="blog-aside">(Unrelated, but it's actually cool that boundedness is equivalent to continuity for linear maps.)</p>
+
+            <p>Now let's specify to the case \(Y=X\). Suppose \(X\) is a Banach space, that is, a complete normed space. There are two important facts.</p>
+
+            <p><span class="fact-label">Fact 1.</span> The space of bounded linear operators \(\mathcal{B}(X)\) is also a Banach space, where we define the <em>operator norm</em> by</p>
+            <p>\[\|T\|:=\sup_{x\ne 0}\frac{\|Tx\|_X}{\|x\|_X}.\]</p>
+            <p>This is a fun exercise to try. A hint for the proof: if we have a Cauchy sequence of bounded linear operators \((T_n)\subset\mathcal{B}(X)\), try proving that the obvious candidate \(Tx:=\lim_{n\to\infty}T_nx\) is indeed its limit, and that \(T\) is bounded.</p>
+
+            <p><span class="fact-label">Fact 2.</span> Every absolutely convergent series in a Banach space converges in norm. What do we mean by this? For real numbers, if a series \(\sum_{n=0}^{\infty}a_n\) is absolutely convergent, meaning \(\sum_{n=0}^{\infty}|a_n|&lt;\infty\), then it must converge. The same happens here: for a sequence \((x_n)\subset X\), if</p>
+            <p>\[\sum_{n=0}^{\infty}\|x_n\|&lt;\infty,\]</p>
+            <p>then the partial sums converge to some element \(x\in X\). To be more explicit about what this infinite series means,</p>
+            <p>\[\left\|x-\sum_{n=0}^{N}x_n\right\|\xrightarrow{N\to\infty}0.\]</p>
+
+            <p>Before going further into the abstraction abyss, let's get back to our matrix thingy. It is well-known that \(\mathbb{R}^n\) is complete, and by Fact 1, so is \(\mathcal{B}(\mathbb{R}^n)\). Now we can treat any given \(n\times n\) matrix \(A\) as a bounded linear operator on \(\mathbb{R}^n\). Let \(\alpha:=\|A\|\in\mathbb{R}\), where we're using an operator norm induced by a norm on \(\mathbb{R}^n\).</p>
+            <p>There's one more useful property: the operator norm is <em>submultiplicative</em>, meaning \(\|ST\|\le\|S\|\|T\|\). Thus \(\|A^n\|\le\alpha^n\), and so</p>
+            <p>\[\sum_{n=0}^{\infty}\left\|\frac{A^n}{n!}\right\|\le\sum_{n=0}^{\infty}\frac{\|A\|^n}{n!}=\sum_{n=0}^{\infty}\frac{\alpha^n}{n!}=e^{\alpha}&lt;\infty.\]</p>
+            <p>Voilà! This becomes a power series in \(\mathbb{R}\) that we already understand, and it always converges. By Fact 2, the original series of matrices converges in the operator norm. So \(e^A\) really is well-defined.</p>
+
+            <p class="blog-closing">And this brings us right back to ODEs: the solution of \(x'(t)=Ax(t)\) with initial condition \(x(0)=x_0\) is \(x(t)=e^{tA}x_0\). So this is just a little thing that had been floating around in my mind for a few years, and I finally found the answer. Sometimes, a bit of abstraction makes a very concrete question much easier to understand.</p>
+          </div>
+
+          <button class="blog-toggle" type="button" aria-expanded="false" aria-controls="matrix-exponentiation-body" data-blog-toggle="matrix-exponentiation-body" data-excerpt-id="matrix-exponentiation-excerpt"><span class="blog-toggle-label">Read more</span><span class="blog-arrow" aria-hidden="true">⌄</span></button>
+        </article>
+
+        <!-- 30 November 2023 — adapted from my original Medium essay. -->
+        <article class="blog-entry" aria-labelledby="infinity-title">
+          <div class="blog-entry-header">
+            <time class="blog-date" datetime="2023-11-30">30 NOV 2023</time>
+            <h2 class="blog-entry-title" id="infinity-title">Infinity: A Mysterious Concept</h2>
+          </div>
+
+          <p class="blog-excerpt" id="infinity-excerpt">I want to begin this blog post with some questions. Looking at a jar of marbles, can you count how many there are? Of course you can. But what if we want to consider a quantity we can continue counting forever? That brings us to a rather mysterious concept: infinity.</p>
+
+          <div class="blog-article" id="infinity-body" hidden>
+            <p>I want to begin this blog post with some questions. Looking at the figure below, can you count the number of marbles in this jar?</p>
+            <figure class="blog-figure" aria-label="Drawing of a jar containing five coloured marbles">
+  <svg viewBox="0 0 760 310" role="img" aria-labelledby="jar-title jar-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="jar-title">Five marbles in a glass jar</title><desc id="jar-desc">A glass jar with exactly five marbles, arranged with one at the top, two in the middle, and two at the bottom.</desc>
+    <defs><linearGradient id="jar-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d7e9e5" stop-opacity=".47"/><stop offset=".24" stop-color="#fff" stop-opacity=".10"/><stop offset=".75" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#bdd8d3" stop-opacity=".45"/></linearGradient></defs>
+    <ellipse cx="376" cy="276" rx="122" ry="12" fill="#a6b9b2" opacity=".15"/>
+    <path d="M312 66 Q308 76 302 85 L294 101 L294 246 Q294 271 320 271 L436 271 Q462 271 462 246 L462 101 L450 82 Q447 76 444 66 Z" fill="url(#jar-glass)" stroke="#97b8b0" stroke-width="3" stroke-linejoin="round"/>
+    <g><circle cx="342" cy="219" r="26" fill="#e4a35a" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/><ellipse cx="334" cy="209" rx="7" ry="4" fill="#fff" opacity=".42" transform="rotate(-35 334 209)"/></g>
+<g><circle cx="409" cy="219" r="26" fill="#8da4c3" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/><ellipse cx="401" cy="209" rx="7" ry="4" fill="#fff" opacity=".42" transform="rotate(-35 401 209)"/></g>
+<g><circle cx="342" cy="165" r="26" fill="#d88582" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/><ellipse cx="334" cy="155" rx="7" ry="4" fill="#fff" opacity=".42" transform="rotate(-35 334 155)"/></g>
+<g><circle cx="409" cy="165" r="26" fill="#8fb8a3" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/><ellipse cx="401" cy="155" rx="7" ry="4" fill="#fff" opacity=".42" transform="rotate(-35 401 155)"/></g>
+<g><circle cx="375" cy="112" r="26" fill="#ae9cc6" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/><ellipse cx="367" cy="102" rx="7" ry="4" fill="#fff" opacity=".42" transform="rotate(-35 367 102)"/></g>
+    <path d="M312 66 Q308 76 302 85 L294 101 L294 246 Q294 271 320 271 L436 271 Q462 271 462 246 L462 101 L450 82 Q447 76 444 66" fill="none" stroke="#9fbbb4" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M317 82 Q306 96 306 118 L306 239" stroke="#fff" opacity=".74" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M444 86 Q450 98 449 122 L449 233" stroke="#d5ebe6" opacity=".63" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="307" y="52" width="139" height="18" rx="8" fill="#e8f1ed" stroke="#9fbbb4" stroke-width="3"/>
+    <path d="M322 61 H431" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+    <text x="536" y="140" font-size="19" font-weight="650" fill="#47665b">5 marbles</text>
+    <path d="M487 149 L520 149" stroke="#9fbeb2" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <figcaption>Figure 1. A jar with five marbles. We can count them all!</figcaption>
+</figure>
+            <p>The answer is, of course, yes. It is easy to count them. The answer is just 5.</p>
+            <p>How about the number of hair strands on your head? Here, it's a bit more difficult to count, but if you put in enough effort (which I wouldn't), you would eventually be able to count them.</p>
+            <p>These are two examples of quantities that are <em>finite</em>. Many things we encounter in everyday life are finite: in principle, you can count all of them. But what if we want to consider a quantity that we can continue counting forever? This brings us to a concept we call <em>infinity</em>.</p>
+
+            <p>I'll give a mathematical example that involves this concept. Euclid, a Greek mathematician, wrote a famous theorem in his book <em>Elements</em> which states that there are infinitely many primes. Suppose, for a contradiction, that there were only finitely many primes, say \(p_1,\ldots,p_n\). Consider the number</p>
+            <p class="blog-inline-formula">\[N=p_1p_2\cdots p_n+1.\]</p>
+            <p>None of the primes on our list divides \(N\), since dividing by any \(p_i\) leaves remainder 1. But every integer greater than 1 has a prime divisor, so \(N\) must have a prime factor that is not on the list. This is a contradiction. Thus there are infinitely many primes.</p>
+            <p>This gives us a way to think about infinity: no matter how far we go, there is always something beyond. It's like an unending process.</p>
+
+            <p>Now, you might think that we can treat infinities as ordinary numbers. However, this concept is more mysterious than you think. We have to be careful about several things involving infinity, particularly when comparing the sizes of infinite sets.</p>
+            <p>I'll give another example: <strong>Galileo's paradox</strong>, discussed by Galileo Galilei in <em>Two New Sciences</em>. Galileo observed that every natural number has a perfect square, so there seems to be a correspondence between natural numbers and perfect squares. But he also noticed that most natural numbers are not perfect squares. How could the two collections have the same number of elements?</p>
+            <p>Galileo concluded that the familiar comparisons of “less than”, “greater than”, and “equal to” do not work for infinite collections in the same way as for finite ones. Later, mathematicians developed a way to make sense of this.</p>
+
+            <p>There have been many debates about infinity, and many mathematicians have tried to understand it better. Then, in the 19th century, <strong>Georg Cantor</strong> revolutionised this concept and helped establish modern set theory.</p>
+            <p>To understand the idea, suppose we have a set. Intuitively, its size, or <em>cardinality</em>, tells us how many elements it contains. If the set is finite, this is easy to figure out. But what about sets with infinitely many elements?</p>
+            <p>One way to compare their sizes is through a <strong>one-to-one correspondence</strong>, also called a <em>bijection</em>. If we can pair every element of one set with exactly one element of the other, with nothing left over on either side, we say that the two sets have the same cardinality.</p>
+            <p>For a simple example, let \(A=\{1,2,3\}\) and \(B=\{4,5,6\}\). We can pair 1 with 4, 2 with 5, and 3 with 6. This is a one-to-one correspondence, so both sets have size 3.</p>
+
+            <p>Now let's look at infinite sets. How do we compare the sizes of the set of integers \(\mathbb{Z}\) and the set of even integers \(2\mathbb{Z}\)? You might think that \(\mathbb{Z}\) is larger, as it contains both odd and even numbers. But it turns out that these sets have the same size!</p>
+            <p>We can match each integer \(n\) to the even integer \(2n\). Every integer gets exactly one partner, and every even integer appears as somebody's partner. Look at the illustration below.</p>
+            <figure class="blog-figure" aria-label="Bijection between all integers and even integers">
+  <svg viewBox="0 0 740 350" role="img" aria-labelledby="bijection-title bijection-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="bijection-title">The map n to 2n is a bijection</title><desc id="bijection-desc">Every integer is paired with exactly one even integer: negative two with negative four, negative one with negative two, zero with zero, one with two, and two with four. The lists continue in both directions.</desc>
+    <defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#86b3a1"/></marker></defs>
+    <rect x="168" y="48" width="112" height="277" rx="16" fill="#edf5f0"/>
+    <rect x="460" y="48" width="112" height="277" rx="16" fill="#edf5f0"/>
+    <text x="225" y="31" text-anchor="middle" font-size="17" fill="#315748" font-weight="700">ℤ</text>
+    <text x="515" y="31" text-anchor="middle" font-size="17" fill="#315748" font-weight="700">2ℤ</text>
+    <text x="370" y="31" text-anchor="middle" font-size="14" fill="#7b8b84">n ↦ 2n</text>
+    <text x="225" y="69" text-anchor="middle" font-size="18" fill="#789c8b">⋮</text><text x="515" y="69" text-anchor="middle" font-size="18" fill="#789c8b">⋮</text>
+    <circle cx="225" cy="93" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="225" y="98" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">-2</text>
+    <line x1="269" y1="93" x2="471" y2="93" stroke="#86b3a1" stroke-width="2" marker-end="url(#map-arrow)"/>
+    <circle cx="515" cy="93" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="515" y="98" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">-4</text>
+<circle cx="225" cy="136" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="225" y="141" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">-1</text>
+    <line x1="269" y1="136" x2="471" y2="136" stroke="#86b3a1" stroke-width="2" marker-end="url(#map-arrow)"/>
+    <circle cx="515" cy="136" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="515" y="141" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">-2</text>
+<circle cx="225" cy="179" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="225" y="184" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">0</text>
+    <line x1="269" y1="179" x2="471" y2="179" stroke="#86b3a1" stroke-width="2" marker-end="url(#map-arrow)"/>
+    <circle cx="515" cy="179" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="515" y="184" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">0</text>
+<circle cx="225" cy="222" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="225" y="227" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">1</text>
+    <line x1="269" y1="222" x2="471" y2="222" stroke="#86b3a1" stroke-width="2" marker-end="url(#map-arrow)"/>
+    <circle cx="515" cy="222" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="515" y="227" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">2</text>
+<circle cx="225" cy="265" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="225" y="270" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">2</text>
+    <line x1="269" y1="265" x2="471" y2="265" stroke="#86b3a1" stroke-width="2" marker-end="url(#map-arrow)"/>
+    <circle cx="515" cy="265" r="17" fill="#fff" stroke="#d5e2dc" stroke-width="1.7"/>
+    <text x="515" y="270" text-anchor="middle" font-size="17" fill="#385c4e" font-weight="650">4</text>
+    <text x="225" y="316" text-anchor="middle" font-size="18" fill="#789c8b">⋮</text><text x="515" y="316" text-anchor="middle" font-size="18" fill="#789c8b">⋮</text>
+  </svg>
+  <figcaption>Figure 2. The correspondence n ↦ 2n pairs every integer with exactly one even integer.</figcaption>
+</figure>
+            <p>This might sound counter-intuitive, but it is a common phenomenon when dealing with infinity. In the same way, we can resolve Galileo's paradox: the map \(n\mapsto n^2\) gives a bijection between the positive integers and the perfect squares. Thus these sets have the same cardinality, even though one is a proper subset of the other.</p>
+
+            <p>There are lots of other surprising results. For example, the natural numbers \(\mathbb{N}\) and the integers \(\mathbb{Z}\) have the same cardinality. Even the rational numbers \(\mathbb{Q}\) have the same cardinality as \(\mathbb{N}\). These facts all come from finding appropriate one-to-one correspondences.</p>
+            <p>We call a set <strong>countably infinite</strong> if it has the same cardinality as \(\mathbb{N}\). Another useful fact is that any infinite subset of \(\mathbb{N}\) is countably infinite. In this sense, the cardinality of \(\mathbb{N}\) is the smallest infinite cardinality.</p>
+
+            <p>The interesting question is: <em>are there infinite sets that are not countable?</em> In other words, can one infinity be larger than another?</p>
+            <p>The answer is yes! Cantor showed that the real numbers \(\mathbb{R}\) are uncountable, using his famous <strong>diagonal argument</strong>. Suppose that the interval \((0,1)\) were countable. Then we could list every number in that interval as a sequence, just as we list the natural numbers \(1,2,3,\ldots\).</p>
+            <p>By looking at the first decimal digit of the first number, the second digit of the second number, and so on, we can construct a new number in \((0,1)\) whose \(n\)-th digit differs from the \(n\)-th digit of the \(n\)-th number on our list. For example, we can choose each new digit to be 1 or 2, making sure it differs from the corresponding digit. Our new number is not anywhere on the list, contradicting the assumption that the list contained every number in \((0,1)\).</p>
+            <p>Since \((0,1)\) is a subset of \(\mathbb{R}\), the set of real numbers is uncountable. This shows that there really are different sizes of infinity.</p>
+
+            <p class="blog-closing">Okay, we've reached the end of this blog post. These were just some brief facts about infinity, but there's still a lot more fun stuff to explore. For example, are there infinities larger than the size of \(\mathbb{R}\)? Could there be an infinity whose size lies strictly between those of \(\mathbb{N}\) and \(\mathbb{R}\)? If you're curious, there's a whole field called <em>set theory</em> where these questions are studied.</p>
+          </div>
+
+          <button class="blog-toggle" type="button" aria-expanded="false" aria-controls="infinity-body" data-blog-toggle="infinity-body" data-excerpt-id="infinity-excerpt"><span class="blog-toggle-label">Read more</span><span class="blog-arrow" aria-hidden="true">⌄</span></button>
+        </article>
+        <p class="blog-followup">More notes and mathematical ramblings to come.</p>
+      </div>
+    </section>
+
+    <!-- ═══════ MISCELLANEOUS TAB. Add more Q&As using the same qa-entry format below. ═══════ -->
+    <section id="miscellaneous" class="tab-panel" role="tabpanel" aria-labelledby="misc-tab" hidden>
+      <div class="misc-intro">
+        <p class="eyebrow">A little more personal</p>
+        <h1>Miscellaneous<span style="color:var(--accent)">.</span></h1>
+        <div class="headline-rule" aria-hidden="true"></div>
+        <p class="misc-lead">A small collection of questions and answers, mostly about life outside research. I'll add more to this page over time.</p>
+      </div>
+
+      <div class="qa-section">
+        <article class="qa-entry">
+          <span class="qa-number">01</span>
+          <div>
+            <h2>Where am I from?</h2>
+            <p>I was born and raised in Nakhon Sawan, Thailand, where I spent the first 15 years of my life. I was then fortunate enough to be admitted to Kamnoetvidya Science Academy, where my passion for mathematics really began to grow. In 2023, I decided to study abroad at HKU—one of the biggest decisions of my life! I've also spent a total of eight months in Canada, first as an exchange student at McGill University and later as a summer research intern at the University of Manitoba.</p>
+          </div>
+        </article>
+        <article class="qa-entry">
+          <span class="qa-number">02</span>
+          <div>
+            <h2>How did I become interested in mathematics?</h2>
+            <p>Well, the answer might sound cliché: it was simply the subject I was good at in school. I remember competing with my friends to see who could do mental arithmetic the fastest. Then, in high school, I started exploring more serious mathematics, like calculus and linear algebra. One question kept coming back to me: <em>Why are the theorems we use actually true?</em> That curiosity eventually led me to pursue a mathematics degree at university.</p>
+          </div>
+        </article>
+        <article class="qa-entry">
+          <span class="qa-number">03</span>
+          <div>
+            <h2>What are my hobbies?</h2>
+            <p>I like watching horror movies (although, ironically, I'm quite easily scared by ghosts), listening to musics, and singing. I also enjoy hiking, trying new food, and spending time with cats and dogs.</p>
+          </div>
+        </article>
+        <article class="qa-entry">
+          <span class="qa-number">04</span>
+          <div>
+            <h2>What's my nickname?</h2>
+            <p>Well, it depends on who I'm talking to. In Thailand, parents often give their children a nickname alongside their given name. Among Thai friends, I go by “Best”, but I also use the English nickname “Mark” when talking to people from other countries.</p>
+          </div>
+        </article>
+        <article class="qa-entry">
+          <span class="qa-number">05</span>
+          <div>
+            <h2>Coffee or tea?</h2>
+            <p>Ginger ale.</p>
+          </div>
+        </article>
+        <article class="qa-entry">
+          <span class="qa-number">06</span>
+          <div>
+            <h2>What is your favourite math meme?</h2>
+            <p>It comes from a random TikTok reel. When you learn set theory, there's an important identity \(A\setminus B=A\cap B^c\). Apparently, people have come up with a catchy way to remember it. Suppose you have a crush on someone. \(A\setminus B\) means they don't like you, while \(A\cap B^c\) means they're okay with everyone except you. Of course, from a linguistic perspective, they aren't really the same thing, but it's just funny. I even used this to teach my students in a mathematical proof class!</p>
+          </div>
+        </article>
+        <p class="soon">More questions to come …</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Chanatip Sujsuntinukul</span>
+      <span>Made with curiosity & a little HTML. <a href="mailto:chanatip@connect.hku.hk">Say hello ↗</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // This switches between the four tabs. You don't need to edit this part.
+    const panels = {
+      about: document.getElementById('about'),
+      research: document.getElementById('research'),
+      'math-blog': document.getElementById('math-blog'),
+      miscellaneous: document.getElementById('miscellaneous')
+    };
+    const tabs = {
+      about: document.getElementById('about-tab'),
+      research: document.getElementById('research-tab'),
+      'math-blog': document.getElementById('blog-tab'),
+      miscellaneous: document.getElementById('misc-tab')
+    };
+    function showTab() {
+      const requested = location.hash.slice(1);
+      const active = Object.hasOwn(panels, requested) ? requested : 'about';
+      Object.keys(panels).forEach((name) => {
+        const selected = name === active;
+        panels[name].hidden = !selected;
+        tabs[name].setAttribute('aria-selected', String(selected));
+        tabs[name].tabIndex = selected ? 0 : -1;
+      });
+      document.title = ({about:'Chanatip Sujsuntinukul',research:'Research · Chanatip Sujsuntinukul','math-blog':'Math blog · Chanatip Sujsuntinukul',miscellaneous:'Miscellaneous · Chanatip Sujsuntinukul'})[active] + ' · Mathematics';
+      // Render math notation after a previously hidden tab becomes visible.
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise([panels[active]]).catch((err) => console.warn('Math typesetting:', err));
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', showTab);
+    document.querySelectorAll('.nav-tab').forEach((tab, index, all) => {
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const step = event.key === 'ArrowRight' ? 1 : -1;
+          const target = all[(index + step + all.length) % all.length];
+          target.focus();
+          target.click();
+        }
+      });
+    });
+    // Expand blog posts without navigating away. New posts can use the same structure.
+    document.querySelectorAll('[data-blog-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const body = document.getElementById(button.dataset.blogToggle);
+        const excerpt = document.getElementById(button.dataset.excerptId);
+        const opening = button.getAttribute('aria-expanded') !== 'true';
+        body.hidden = !opening;
+        excerpt.hidden = opening;
+        button.setAttribute('aria-expanded', String(opening));
+        button.querySelector('.blog-toggle-label').textContent = opening ? 'Show less' : 'Read more';
+        if (opening && window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          window.MathJax.typesetPromise([body]).catch((err) => console.warn('Math typesetting:', err));
+        }
+      });
+    });
+
+    showTab();
+  </script>
+</body>
+</html>
